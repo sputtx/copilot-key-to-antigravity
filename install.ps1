@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Compiles and installs CopilotToAntigravity locally for the current Windows user (no admin rights required).
 #>
@@ -38,7 +38,7 @@ Get-Process -Name 'CopilotToAntigravity' -ErrorAction SilentlyContinue | Stop-Pr
 Start-Sleep -Milliseconds 300
 
 Write-Host "Compiling CopilotToAntigravity.exe locally..." -ForegroundColor Cyan
-& $csc /nologo /target:winexe /optimize+ /reference:System.Windows.Forms.dll /out:$targetExe $sourceFile
+& $csc /nologo /target:winexe /optimize+ /reference:System.Windows.Forms.dll /reference:System.Xml.dll /out:$targetExe $sourceFile
 if ($LASTEXITCODE -ne 0) {
     throw "Compilation failed with exit code $LASTEXITCODE."
 }
